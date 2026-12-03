@@ -1,0 +1,335 @@
+{
+  "info": {
+    "name": "Monitoramento de Máquinas - CloudTech",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 GET Página inicial",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": []
+        }
+      }
+    },
+    {
+      "name": "02 GET Status",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/status",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "status"
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 GET Versão",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/versao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "versao"
+          ]
+        }
+      }
+    },
+    {
+      "name": "04 GET Listar máquinas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/maquinas",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "maquinas"
+          ]
+        }
+      }
+    },
+    {
+      "name": "05 GET Máquina por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/maquinas/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "maquinas",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 POST Cadastrar máquina",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/maquinas/cadastro",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "maquinas",
+            "cadastro"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Prensa Hidráulica 10\",\n  \"tipo\": \"Prensa\",\n  \"setor\": \"Estamparia\",\n  \"status\": \"em operação\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "07 PUT Atualizar máquina",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/maquinas/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "maquinas",
+            "4"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nome\": \"Prensa Hidráulica 10\",\n  \"tipo\": \"Prensa\",\n  \"setor\": \"Estamparia\",\n  \"status\": \"em manutenção\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "08 DELETE Excluir máquina",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/maquinas/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "maquinas",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "name": "09 GET Máquina inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/maquinas/9999",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "maquinas",
+            "9999"
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 GET Listar produção",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/producao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "producao"
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 POST Registrar produção",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/producao",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "producao"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maquinaId\": 1,\n  \"consumoKw\": 12.5,\n  \"horarioAcionamento\": \"08:30\",\n  \"pecasProduzidas\": 150\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "12 GET Produção por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/producao/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "producao",
+            "4"
+          ]
+        }
+      }
+    },
+    {
+      "name": "13 GET Produção por máquina",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/producao/maquina/1",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "producao",
+            "maquina",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "14 GET Histórico de produção e consumo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/producao/historico",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "producao",
+            "historico"
+          ]
+        }
+      }
+    },
+    {
+      "name": "15 PUT Atualizar produção",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/producao/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "producao",
+            "4"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maquinaId\": 1,\n  \"consumoKw\": 12.5,\n  \"horarioAcionamento\": \"08:30\",\n  \"pecasProduzidas\": 200\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "16 DELETE Excluir produção",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/producao/4",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "producao",
+            "4"
+          ]
+        }
+      }
+    }
+  ]
+}
